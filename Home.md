@@ -1,7 +1,6 @@
 ## 说明：
-  将这样的SQL语句：==> `update user set name = ?, password = ?, version = ? where id = ?`<br>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  修改成为：==> `update user set name = ?, password = ?, version = ? where id = ? and version = ?`
+  之前：==> `update user set name = ?, password = ?, version = ? where id = ?`<br>
+  之后：==> `update user set name = ?, password = ?, version = ? where id = ? and version = ?`<br>
 
 ## 使用方法：
   1、在配置mybatis配置文件中增加插件：<br>
