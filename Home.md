@@ -2,19 +2,21 @@
 
 ----------
 ### 1. 使用方式：在mybatis配置文件中加入如下配置，就完成了。 ###
-		<plugin interceptor="com.mook.locker.interceptor.OptimisticLocker">
-			<property name="type" value="all"/>
-			<property name="versionColumn" value="version"/>
-			<property name="faildException" value="true"/>
-		</plugin>
+	<plugins>
+		<plugin interceptor="com.mook.locker.interceptor.OptimisticLocker"/>
+	</plugins>
 
 ----------
 
 ### 2. 对插件配置的说明： ###
 	
-1. type:默认为all，表示拦截所有update方法，如果不需要拦截某个方法，则在方法上面加上@VersionLocker(false)；
-2. versionColumn:乐观锁的version属性，对应着数据库的version字段，这个名词可以任意，建议不配置，使用version；
-3. faildException:当update方法执行失败或者返回值为0时，默认抛出异常；
+上面对插件的配置默认数据库的乐观锁列对应的Java属性为version。这里可以自定义属性命，例如：
+
+	<plugins>
+		<plugin interceptor="com.mook.locker.interceptor.OptimisticLocker">
+			<property name="versionColumn" value="xxx"/>
+		</plugin>
+	</plugins>
 
 ----------
 
@@ -23,8 +25,12 @@
 
 > 之后：**update user set name = ?, password = ?, version = ? where id = ? and version = ?**
 
+----------
+
+
 ### 4. 对version的值的说明： ###
-	第一个version的值比第二个的值大1
+	1、当PreparedStatement将第一个version的值设置之后，插件内部会自动自增1，设置到第二个version上面去。
+	2、乐观锁的整个控制过程对用户而言是透明的，这和Hibernate的乐观锁很相似，用户不需要关心乐观锁的值。
 
 *作者QQ：342252328*
 
