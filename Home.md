@@ -22,5 +22,5 @@ En: [https://github.com/Dreamroute/locker/wiki/English-Documet](https://github.c
 
 ### About Author： ###
 	QQ讨论群：170660681
-	QQ：342252328
+	作者QQ：342252328
 	Email：342252328@qq.com
