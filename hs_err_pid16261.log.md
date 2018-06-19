@@ -1,4 +1,4 @@
-``
+```
 #
 # A fatal error has been detected by the Java Runtime Environment:
 #
@@ -1525,4 +1525,4 @@ time: Tue Jun 19 15:16:12 2018
 elapsed time: 318861 seconds
 
 
-``
+```
