@@ -1,4 +1,4 @@
-# MyBatis乐观锁插件 #
+# mybatis乐观锁1.x文档 #
 
 ### MyBatis Optimistic Locker Plugin ###
 
